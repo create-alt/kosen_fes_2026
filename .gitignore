@@ -5,3 +5,13 @@ dataset/*
 oldbase/*
 video/*
 __pycache__/*
+
+/FightEn/
+/runs/
+/unity_tmp/
+/Vision/runs/
+/Vision/dataset/
+/Vision/video/
+/Vision/_log/
+__pycache__/
+.venv/
