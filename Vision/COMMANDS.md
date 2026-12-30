@@ -79,7 +79,7 @@ python validation.py --data pose_dataset --weights models/yolo11n-pose.pt models
 
 ```bash
 python main.py bag.mp4 [--save-video [PATH]] [--no-display]
-python realtime.py [カメラ番号] [--no-display] [--stats] [--calib-key c]
+python realtime.py [カメラ番号または動画ファイル] [--no-display] [--stats] [--calib-key c]
 ```
 
 ### 計算機(GPU)
@@ -109,7 +109,7 @@ python realtime.py [カメラ番号] [--no-display] [--stats] [--calib-key c]
 | 引数 | 既定 | 意味 |
 |---|---|---|
 | `--hand-radius` | - | 手首を中心とする円の半径(画素)。指定が優先 |
-| `--hand-radius-ratio` | 0.5 | 未指定のとき、バッグ幅 × この値 |
+| `--hand-radius-ratio` | 0.6 | 未指定のとき、バッグ幅 × この値 |
 | `--threshold` | なし | **なし = 接触のみでパンチ**。数値(例 8)= 接触 + 傾きのずれが度数以上でパンチ。`--no-contact-gate` では傾きのみ(省略時 8) |
 | `--cooldown` | 0.5 | **同じ手**でパンチ判定してから、その手で次を判定するまでの最短間隔(秒)。**左右は別々に数える**ので、左→右→左…の連打は妨げられない |
 | `--cooldown-left` / `--cooldown-right` | `--cooldown` と同じ | 左手 / 右手だけ別の間隔にしたいとき |
@@ -143,6 +143,13 @@ python realtime.py [カメラ番号] [--no-display] [--stats] [--calib-key c]
 | `--udp HOST:PORT` | - | 毎フレーム `{forward, head, depth, feet, punch}` の JSON を Unity へ UDP で送る(例 `127.0.0.1:5005`) |
 | `--udp-full` | - | UDP にも全項目(手・punch・punches・バッグ・動き量)を送る |
 
+### 画面の表示
+
+| 引数 | 既定 | 意味 |
+|---|---|---|
+| `--no-effects` | オフ | 映像の演出を無効にして開始（E キーで切り替え） |
+| `--hide-overlay` | オフ | 骨格や輪郭を非表示にして開始（D キーで切り替え） |
+
 ### `main.py` のみ
 `--udp` を付けると、送るたびに送った JSON(正規化後の値)を `frame=46 sent: {"forward":0.428,"head":0.737,"feet":0.0,"punch":1}` の形で毎フレーム表示する(`--quiet` で止まる)。
 
@@ -152,11 +159,12 @@ python realtime.py [カメラ番号] [--no-display] [--stats] [--calib-key c]
 | `--no-display` | 画面を出さない(高速。最後に ms/frame とパンチ数を表示) |
 | `--calib-key` / `--hold-timeout` | 画面のあるとき、動画の中で C キーを押している間、基準を測り直す(`realtime.py` と同じ) |
 | `--save-video [PATH]` | 検出結果を重ねた動画を保存 |
+| `--realtime` | 等速で再生し、遅れたフレームを飛ばす。保存時と画面なしの場合は無効 |
 
 ### `realtime.py` のみ
 | 引数 | 既定 | 意味 |
 |---|---|---|
-| `camera` | 0 | カメラ番号 |
+| `camera` | 0 | カメラ番号または動画ファイルのパス |
 | `--width` / `--height` / `--fps` | 640 / 480 / 60 | カメラ設定 |
 | `--no-mjpg` | - | MJPG を要求しない(映像が乱れるとき) |
 | `--no-display` | - | 画面なし(Ctrl+C で停止)。頭・体の基準は起動直後に自動で測る |
